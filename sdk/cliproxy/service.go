@@ -1159,10 +1159,8 @@ func codexPlanTypeFromFileName(value string) string {
 	if strings.HasSuffix(base, ".json") {
 		base = strings.TrimSuffix(base, ".json")
 	}
-	for _, plan := range [...]string{"business", "team", "plus", "go", "pro"} {
-		if strings.HasSuffix(base, "-"+plan) {
-			return plan
-		}
+	if strings.HasSuffix(base, "-pro") {
+		return "pro"
 	}
 	return ""
 }
